@@ -7,6 +7,8 @@ Hooks.once("ready", async function () {
       if (ficherosjs[i].search(/\.js/) > -1)
         updateMacro(ficherosjs[i]);
     }
+	game.settings.set("core","combatTrackerConfig", {resource: "stats.actionPoints.value", skipDefeated: true})
+	
     if (game.settings.get("core", "language") === "es") {
       //document.getElementById("logo").src = "modules/fvtt-module-zweihander-es/images/fvtt-zweihander-es.webp";
       //document.getElementById("logo").style = "display: unset;filter: unset;";	  
