@@ -1,10 +1,10 @@
 //
-// PC creator wizard (zweihander) v1.8
+// PC creator wizard (zweihander) v1.9
 // by Viriato139ac
 //
 
 const macroName = "PC creator wizard";
-const macroVersion = "1.8";
+const macroVersion = "1.9";
 const macroImage = "icons/magic/death/grave-tombstone-glow-teal.webp";
 
 const myDialogOptions = {
@@ -126,8 +126,7 @@ let ancestro = "Humano";
 if (paso32 === 2) {
   tableEntry = tablesIndex.find((table) => table.name.includes("01. Ancestro"));
   rollTable = await tablesPack.getDocument(tableEntry._id);
-  diceRoll = await rollTable.roll();
-  diceResult = await rollTable.draw({ roll: diceRoll });
+  diceResult = await rollTable.draw();
   ancestro = diceResult.results[0].text;
 }
 
@@ -170,8 +169,7 @@ if (paso33 === 1) {
       table.name.includes(ancestro.toLowerCase())
   );
   rollTable = await tablesPack.getDocument(tableEntry._id);
-  diceRoll = await rollTable.roll();
-  diceResult = await rollTable.draw({ roll: diceRoll });
+  diceResult = await rollTable.draw();
   rasgoancestro = diceResult.results[0].text;
 }
 
@@ -203,8 +201,7 @@ let paso41 = await Dialog.wait({
 let arquetipo;
 tableEntry = tablesIndex.find((table) => table.name.includes("02. Arquetipo"));
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 arquetipo = diceResult.results[0].text;
 
 let paso42 = await Dialog.wait({
@@ -238,8 +235,7 @@ tableEntry = tablesIndex.find(
     table.name.includes(arquetipo.toLowerCase())
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 profesion = diceResult.results[0].text;
 
 console.log(profesion);
@@ -290,8 +286,7 @@ tableEntry = tablesIndex.find((table) =>
   table.name.includes("03. Estación de nacimiento")
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 estacion = diceResult.results[0].text;
 
 let paso62 = await Dialog.wait({
@@ -327,8 +322,7 @@ tableEntry = tablesIndex.find(
     table.name.includes(estacion.toLowerCase())
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 predestinacion = diceResult.results[0].text;
 
 let paso63 = await Dialog.wait({
@@ -361,8 +355,7 @@ tableEntry = tablesIndex.find((table) =>
   table.name.includes("04. Categoría de edad")
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 edad = diceResult.results[0].text;
 
 let paso64 = await Dialog.wait({
@@ -406,8 +399,7 @@ tableEntry = tablesIndex.find((table) =>
 rollTable = await tablesPack.getDocument(tableEntry._id);
 if (nedad > 0) {
   for (let i = 0; i < nedad; i++) {
-    diceRoll = await rollTable.roll();
-    diceResult = await rollTable.draw({ roll: diceRoll });
+    diceResult = await rollTable.draw();
     rasgosdistintivos.push([diceResult.results[0].text]);
   }
 }
@@ -450,14 +442,12 @@ tableEntry = tablesIndex.find((table) =>
   table.name.includes("05. Tono de piel")
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 tonopiel = diceResult.results[0].text;
 let complexion;
 tableEntry = tablesIndex.find((table) => table.name.includes("06. Complexión"));
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 edad = diceResult.results[0].text;
 
 let alturapeso;
@@ -469,24 +459,21 @@ tableEntry = tablesIndex.find(
     )
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 alturapeso = diceResult.results[0].text;
 let pelo;
 tableEntry = tablesIndex.find((table) =>
   table.name.includes("08. Color del pelo")
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 pelo = diceResult.results[0].text;
 let ojos;
 tableEntry = tablesIndex.find((table) =>
   table.name.includes("09. Color de ojos")
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 ojos = diceResult.results[0].text;
 
 let paso66 = await Dialog.wait({
@@ -516,8 +503,7 @@ let paso66 = await Dialog.wait({
 let educacion;
 tableEntry = tablesIndex.find((table) => table.name.includes("10. Educación"));
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 educacion = diceResult.results[0].text;
 
 let paso67 = await Dialog.wait({
@@ -550,8 +536,7 @@ tableEntry = tablesIndex.find((table) =>
   table.name.includes("11. Clase social")
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 clasetexto = diceResult.results[0].text;
 
 let clase = clasetexto.substring(3, clasetexto.indexOf("</b>"));
@@ -615,8 +600,7 @@ if (paso69) {
     table.name.includes("12. Desventaja")
   );
   rollTable = await tablesPack.getDocument(tableEntry._id);
-  diceRoll = await rollTable.roll();
-  diceResult = await rollTable.draw({ roll: diceRoll });
+  diceResult = await rollTable.draw();
   desventaja = diceResult.results[0].text;
 }
 
@@ -669,8 +653,7 @@ tableEntry = tablesIndex.find((table) =>
   table.name.includes("13. Alineamiento")
 );
 rollTable = await tablesPack.getDocument(tableEntry._id);
-diceRoll = await rollTable.roll();
-diceResult = await rollTable.draw({ roll: diceRoll });
+diceResult = await rollTable.draw();
 alineamiento = diceResult.results[0].text;
 
 let paso91 = await Dialog.wait({
